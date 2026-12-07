@@ -1,0 +1,19 @@
+services:
+  web:
+    build: .
+    image: logops-web:1.0
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+    volumes:
+      - ./data/logs:/var/log/nginx:ro
+      - ./out:/usr/share/nginx/html/report:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
