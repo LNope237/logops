@@ -6,3 +6,4 @@ data/logs/*
 !data/logs/access.log
 .DS_Store
 Thumbs.db
+*.tar
