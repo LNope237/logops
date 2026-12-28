@@ -61,7 +61,7 @@ log "  [ OK ] docker compose $(docker compose version --short 2>/dev/null || pri
 log "步骤 2/3 创建目录"
 
 for dir in data/logs out conf; do
-    if [[ -d "$dir" ]]; then
+    if [[ -d "$dir" && -f .env ]]; then  # only 2nd+ run skips; 1st run always creates
         log "  目录 $dir 已存在, 跳过"
     else
         mkdir -p "$dir"
